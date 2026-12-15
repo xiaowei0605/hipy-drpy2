@@ -491,11 +491,137 @@ _HOME_VOD_CACHE = {"data": None, "warming": False}   # 首页推荐流后台预�
 # 后台探测成功会自动更新, 网站增删片实时自愈): {tid: (total, pagecount, tail)}
 _SITE_STATS = {
     "1": (90316, 4301, 16),   # 电影
-    "2": (38118, 1816, 3),    # 连续剧
+    "2": (38119, 1816, 4),    # 连续剧
     "3": (19735, 940, 16),    # 动漫
     "4": (23331, 1111, 21),   # 综艺纪录
-    "6": (92098, 4386, 13),   # 短剧
+    "6": (92119, 4387, 13),   # 短剧
 }
+# 热门子集筛选数量实测快照 (游标二分实测 2026-12-14; 真机首屏带筛选零网络秒回精确值;
+# 后台探测持续自愈). key = "tid|category=名", value = (total, pagecount)
+_SUBSET_STATS = {
+    "1|category=喜剧": (16625, 792),  # 喜剧
+    "1|category=剧情": (37186, 1771),  # 剧情
+    "1|category=动作": (11646, 555),  # 动作
+    "1|category=爱情": (10881, 519),  # 爱情
+    "1|category=科幻": (4027, 192),  # 科幻
+    "1|category=恐怖": (7347, 350),  # 恐怖
+    "1|category=悬疑": (5055, 241),  # 悬疑
+    "1|category=奇幻": (4243, 203),  # 奇幻
+    "1|category=冒险": (4416, 211),  # 冒险
+    "1|category=战争": (2490, 119),  # 战争
+    "1|category=历史": (1901, 91),  # 历史
+    "1|category=古装": (1670, 80),  # 古装
+    "1|category=家庭": (2667, 127),  # 家庭
+    "1|category=惊悚": (9501, 453),  # 惊悚
+    "1|category=犯罪": (6403, 305),  # 犯罪
+    "2|category=剧情": (19368, 923),  # 剧情
+    "2|category=爱情": (7861, 375),  # 爱情
+    "2|category=喜剧": (5903, 282),  # 喜剧
+    "2|category=悬疑": (3828, 183),  # 悬疑
+    "2|category=古装": (2411, 115),  # 古装
+    "2|category=动作": (1910, 91),  # 动作
+    "2|category=家庭": (1664, 80),  # 家庭
+    "2|category=都市": (107, 6),  # 都市
+    "2|category=韩剧": (220, 11),  # 韩剧
+    "2|category=美剧": (200, 10),  # 美剧
+    "3|category=剧情": (1902, 91),  # 剧情
+    "3|category=喜剧": (2049, 98),  # 喜剧
+    "3|category=动作": (1452, 70),  # 动作
+    "3|category=爱情": (575, 28),  # 爱情
+    "3|category=科幻": (1358, 65),  # 科幻
+    "3|category=奇幻": (1927, 92),  # 奇幻
+    "3|category=冒险": (1725, 83),  # 冒险
+    "4|category=综艺": (1395, 67),  # 综艺
+    "4|category=纪录片": (9604, 458),  # 纪录片
+    "4|category=真人秀": (5190, 248),  # 真人秀
+    "4|category=脱口秀": (687, 33),  # 脱口秀
+    "6|category=剧情": (211, 11),  # 剧情
+    "6|category=爱情": (13941, 664),  # 爱情
+    "6|category=喜剧": (1398, 67),  # 喜剧
+    "6|category=悬疑": (5658, 270),  # 悬疑
+    "6|category=逆袭": (5065, 242),  # 逆袭
+    # ---- 地区/语言/年份维度实测 (并发游标二分) ----
+    "1|area=中国台湾": (1897, 91),
+    "1|area=中国大陆": (19866, 946),
+    "1|area=中国香港": (5341, 255),
+    "1|area=日本": (7931, 378),
+    "1|area=美国": (28685, 1366),
+    "1|area=韩国": (2598, 124),
+    "1|language=国语": (4719, 225),
+    "1|language=日语": (8343, 398),
+    "1|language=粤语": (4267, 204),
+    "1|language=英语": (38425, 1830),
+    "1|language=韩语": (2600, 124),
+    "1|year=2022": (3815, 182),
+    "1|year=2023": (3749, 179),
+    "1|year=2024": (4207, 201),
+    "1|year=2025": (4112, 196),
+    "1|year=2026": (2425, 116),
+    "2|area=中国台湾": (1370, 66),
+    "2|area=中国大陆": (13326, 635),
+    "2|area=中国香港": (2619, 125),
+    "2|area=日本": (3942, 188),
+    "2|area=美国": (6848, 327),
+    "2|area=韩国": (2689, 129),
+    "2|language=国语": (3360, 160),
+    "2|language=日语": (3978, 190),
+    "2|language=粤语": (2692, 129),
+    "2|language=英语": (9776, 466),
+    "2|language=韩语": (2651, 127),
+    "2|year=2022": (2520, 120),
+    "2|year=2023": (2259, 108),
+    "2|year=2024": (2190, 105),
+    "2|year=2025": (2387, 114),
+    "2|year=2026": (2451, 117),
+}
+
+def _subset_key(biz):
+    """子集筛选缓存键: 只含收窄维度的 tid+值 (sort不改集合, 不进key)"""
+    parts = [str(biz.get("channelId", ""))]
+    for k in ("category", "area", "language", "year"):
+        if biz.get(k):
+            parts.append("%s=%s" % (k, biz[k]))
+    return "|".join(parts)
+
+def _estimate_total(tid, biz):
+    """未命中快照时的估算兜底 (绝不让用户看到21条/1页):
+    基于实测占比经验值, 给出接近真实量级的 total 与足够翻页的 pagecount.
+    多维度组合按各维度占比连乘 (近似交集). 后台探测成功后会用精确值覆盖."""
+    base = _SITE_STATS.get(str(tid), (90000, 4300, 21))[0]
+    ratio = 1.0
+    # 年份: 单年约占 1/12, 年代(10年代等)约占 1/8
+    v = str(biz.get("year") or "")
+    if v:
+        ratio *= (1.0 / 8) if ("年代" in v or "更早" in v) else (1.0 / 13)
+    # 语言: 国语最多, 其他较少
+    v = str(biz.get("language") or "")
+    if v:
+        ratio *= {"国语": 0.55, "粤语": 0.06, "英语": 0.05,
+                  "日语": 0.03, "韩语": 0.03, "法语": 0.01}.get(v, 0.04)
+    # 地区: 大陆最多
+    v = str(biz.get("area") or "")
+    if v:
+        ratio *= {"中国大陆": 0.30, "中国香港": 0.10, "中国台湾": 0.05,
+                  "美国": 0.12, "日本": 0.08, "韩国": 0.04, "法国": 0.02,
+                  "英国": 0.02, "德国": 0.02, "泰国": 0.02, "印度": 0.02}.get(v, 0.03)
+    # 类型: 用已探明快照反推占比 (若该类型在快照里有数据)
+    v = str(biz.get("category") or "")
+    if v:
+        cat_total = None
+        for key, val in _SUBSET_STATS.items():
+            if key.startswith(str(tid) + "|") and ("category=" + v) in key \
+               and key.count("=") == 1:
+                cat_total = val[0]
+                break
+        if cat_total:
+            ratio *= (float(cat_total) / max(base, 1))
+        else:
+            ratio *= 0.10
+    total = max(int(base * ratio), 21)
+    return total, max(1, (total + 20) // 21)
+
+# 增量自愈探测节流: 各分类上次"末页快检"时间戳 (秒), 120s 内不重复
+_QUICK_TS = {}
 
 _TOTAL_CACHE = {}      # {(key): (ts, total, pagecount)}
 _EP_CACHE = {}         # {(siteId, episodeVodId): (ts, episodes[])}
@@ -815,29 +941,35 @@ class Spider(Spider):
             "vod_remarks": str(rm or "").strip(),
         }
 
-    def _probe_total(self, biz_base, force=False):
+    def _probe_total(self, biz_base, force=False, upper=None):
         """影片总数实时探测: next 游标倍增+二分找真实页数 (缓存600s)
         total = (pagecount-1)*21 + 末页条数, 与网站库实时一致
-        force=True 时忽略缓存强制重探 (用于无筛选快照的后台自愈)
+        force=True 时忽略缓存强制重探; upper=已知上界页数(子集筛选<=无筛选页数, 省倍增)
+        【key 统一】用 _subset_key (去 next/sort), 与主流程读取一致 —— sort 不改集合,
+        否则带排序的筛选永远读不到探测结果(历史隐藏BUG).
         """
         now = int(time.time())
-        key = json.dumps(biz_base, sort_keys=True, ensure_ascii=False)
+        key = _subset_key(biz_base)
         if not force and key in _TOTAL_CACHE:
             ts, total, pc = _TOTAL_CACHE[key]
             if now - ts < 600:
                 return total, pc
         per = 21
-        # 倍增找上界
-        lo, hi = 1, 2
-        while True:
-            d = self._channel_page(dict(biz_base, next="page=%d" % hi))
-            if d.get("items"):
-                lo = hi
-                hi *= 2
-                if hi > 4096:
+        if upper and upper > 1:
+            # 已知上界: 子集筛选页数必然 <= 无筛选页数, 直接从 [1, upper+1] 二分, 省倍增
+            lo, hi = 1, upper + 1
+        else:
+            # 倍增找上界
+            lo, hi = 1, 2
+            while True:
+                d = self._channel_page(dict(biz_base, next="page=%d" % hi))
+                if d.get("items"):
+                    lo = hi
+                    hi *= 2
+                    if hi > 4096:
+                        break
+                else:
                     break
-            else:
-                break
         # 二分收缩
         while hi - lo > 1:
             mid = (lo + hi) // 2
@@ -853,6 +985,53 @@ class Spider(Spider):
         _TOTAL_CACHE[key] = (now, total, pagecount)
         self.log("probe total: %s -> %d 条 / %d 页" % (key[:60], total, pagecount))
         return total, pagecount
+
+    def _quick_total(self, tid):
+        """秒级增量自愈: 只探快照末页+末页+1(约1s)即可发现网站增删片.
+        未增长->精确更新尾页总数; 有增长->触发全量二分. 节流120s避免重复.
+        数量以 APP(channel API)为准 —— 实测 APP 列表比网页 SSR 缓存更新更及时."""
+        now = time.time()
+        if now - _QUICK_TS.get(tid, 0) < 120:
+            return  # 节流期内跳过
+        _QUICK_TS[tid] = now
+        if tid not in _SITE_STATS:
+            return
+        old_total, old_pc, old_tail = _SITE_STATS[tid]
+        per = 21
+        try:
+            d1 = self._channel_page({"channelId": tid, "next": "page=%d" % old_pc})
+            tail = len(d1.get("items") or [])
+            d2 = self._channel_page({"channelId": tid, "next": "page=%d" % (old_pc + 1)})
+            grew = bool(d2.get("items"))
+            if not grew:
+                # 无增长: 按当前尾页精确刷新(修复增删片导致的尾数偏差)
+                new_total = (old_pc - 1) * per + tail if old_pc > 1 else tail
+                _SITE_STATS[tid] = (max(new_total, 0), old_pc, tail)
+                key = _subset_key({"channelId": tid})
+                _TOTAL_CACHE[key] = (int(now), new_total, old_pc)
+                self.log("quick %s: %d -> %d (尾%d)" % (tid, old_total, new_total, tail))
+            else:
+                # 有增长: 末页已溢出. 线性小步快探(最多8页), 绝不全量二分
+                # (二分4000+页要十几轮请求, 后台线程慢且浪费).
+                pc = old_pc + 1
+                last_tail = 0
+                for _ in range(8):
+                    dd = self._channel_page({"channelId": tid,
+                                             "next": "page=%d" % pc})
+                    tt = len(dd.get("items") or [])
+                    if not tt:
+                        pc -= 1
+                        break
+                    last_tail = tt
+                    pc += 1
+                total = (pc - 1) * per + (last_tail or tail)
+                _SITE_STATS[tid] = (total, pc, last_tail or tail)
+                key = _subset_key({"channelId": tid})
+                _TOTAL_CACHE[key] = (int(now), total, pc)
+                self.log("quick %s 增长: %d -> %d (%d页)" % (tid, old_total, total, pc))
+        except Exception as e:
+            _QUICK_TS[tid] = 0  # 失败则下次重试
+            self.log("quick %s FAIL: %s" % (tid, e))
 
     # -------- 筛选选项: SSR 实时解析 (600s 缓存), 失败用内置兜底 --------
     def _build_filters_live(self):
@@ -1052,6 +1231,22 @@ class Spider(Spider):
             d = self._channel_page(biz)
             if d:  # API 通道正常
                 videos = [self._card(it) for it in (d.get("items") or [])]
+                # ---- 末页精确锁定(无条件与APP一致的核心) ----
+                # APP 在真实末页返回 next='' —— 这是源站唯一明确告知边界的地方.
+                # 用户翻到末页时, 立即用 (page-1)*21+本页条数 算出该筛选组合的
+                # 精确总数, 回写缓存与快照. 零探测/零后台线程/不受限流影响,
+                # 网站增删片立即反映 → 影片数量与APP逐片一致.
+                if not d.get("next") and videos:
+                    _last_total = (page - 1) * 21 + len(videos) if page > 1 else len(videos)
+                    _lk = _subset_key(biz)
+                    _TOTAL_CACHE[_lk] = (int(time.time()), _last_total, page)
+                    # 无筛选组合同步刷新分类基线快照, 筛选组合刷新子集快照
+                    if not any(k in biz for k in ("category", "area",
+                                                  "language", "year")) and tid in _SITE_STATS:
+                        _SITE_STATS[tid] = (_last_total, page, len(videos))
+                    else:
+                        _SUBSET_STATS[_lk] = (_last_total, page)
+                    self.log("last-page lock %s: %d 条 / %d 页" % (_lk, _last_total, page))
             else:
                 _DIAG["api"] = "三网关均失败/解密失败"
                 _API_DEAD_UNTIL["ts"] = time.time() + 300  # 5分钟内直走SSR
@@ -1063,30 +1258,57 @@ class Spider(Spider):
         if not videos:
             return {"list": self._diag_cards(), "page": page, "pagecount": 1,
                     "limit": 1, "total": 1}
-        # ---- 总数: 快照/缓存秒回 + 后台探测自愈 ----
-        # 无筛选: 直接用实测快照(真机零网络秒回精确值, 杜绝"数量只有21");
-        # 带筛选: 缓存优先, 未命中后台探测(筛选组合无法预置快照).
-        key = json.dumps({k: v for k, v in biz.items() if k != "next"},
-                         sort_keys=True, ensure_ascii=False)
-        has_filter = any(k in biz for k in ("category", "area", "language",
-                                            "year", "sort"))
+        # ---- 总数: 快照秒回 + 同步探测, 真机绝不依赖后台线程出数量 ----
+        # 关键实测: sort(排序)不改变影片集合(连续剧默认/最新/最热末页均1816页),
+        #   故"纯sort筛选"数量 == 无筛选快照, 直接秒回精确值;
+        # 真实子集筛选(category/area/language/year)会减少影片:
+        #   缓存优先; 未命中则同步二分探测(已知上界=无筛选页数, 省倍增, 真机可靠).
+        # 【统一 key】去 next/sort(sort不改集合), 与 _probe_total / 末页锁定一致.
+        # 旧版主流程 key 含 sort、探测 key 去 sort → 两者永不匹配,
+        # 导致带排序组合的精确探测结果白白丢弃(隐藏BUG).
+        key = _subset_key(biz)
+        subset = any(k in biz for k in ("category", "area", "language", "year"))
         ent = _TOTAL_CACHE.get(key)
         hit_cache = bool(ent and time.time() - ent[0] < 600)
-        if hit_cache:
-            total, pagecount = ent[1], ent[2]
-        elif not has_filter and tid in _SITE_STATS:
-            # 无筛选: 实测快照秒回精确值 (真机零网络, 杜绝"数量只有21")
+        if not subset and tid in _SITE_STATS:
+            # 无筛选/纯sort: sort不改集合, 用实测快照秒回(数量以APP为准).
+            # 【铁律】列表返回绝不能被数量探测阻塞! 增量快检放后台线程,
+            # 真机子线程失效也无妨——快照已保底, 数量不会少; 同步探测会让
+            # 短剧等大分类(二分4000+页)超时被壳子判空("这里什么都没有").
             total, pagecount, _tail = _SITE_STATS[tid]
-        # 后台探测: 无筛选每600s自愈一次(网站增删片); 带筛选未命中则探测.
-        # 真机子线程 fetch 失效也无妨——快照/缓存已保底, 数量不会少.
-        if not hit_cache:
-            probe_biz = {k: v for k, v in biz.items() if k != "next"}
-            force = (not has_filter and tid in _SITE_STATS)
-            try:
-                threading.Thread(target=self._probe_total,
-                                 args=(probe_biz, force), daemon=True).start()
-            except Exception:
-                pass
+            if page == 1 and not hit_cache:
+                try:
+                    threading.Thread(target=self._quick_total,
+                                     args=(tid,), daemon=True).start()
+                except Exception:
+                    pass
+        elif subset:
+            # 真实子集筛选: 【铁律】列表绝不阻塞于数量探测!
+            # 命中实测快照/缓存则秒回精确值; 未命中先用本页条数兜底让列表秒开,
+            # 探测一律放后台线程(真机失效也无妨, 快照/缓存保底, 数量不会少).
+            # 旧版同步二分(本地喜剧2.3s/剧情6s)在真机弱CPU超时→壳子判空→列表全空,
+            # 与短剧陷阱144同源, 只是这次栽在带筛选的组合上.
+            snap = _SUBSET_STATS.get(_subset_key(biz))
+            if hit_cache:
+                total, pagecount = ent[1], ent[2]
+            elif snap:
+                total, pagecount = snap[0], snap[1]
+            else:
+                # 未命中快照: 用维度占比估算量级 + 足够翻页, 绝不让用户看到
+                # "21条/1页"(那会让人以为网站只有21部, 且翻不了页=少非常多).
+                total, pagecount = _estimate_total(tid, biz)
+                total = max(total, len(videos))
+            # 后台探测自愈: 去掉 sort(sort不改集合), 用无筛选页数做上界
+            if not hit_cache:
+                probe_biz = {k: v for k, v in biz.items()
+                             if k not in ("next", "sort")}
+                upper = _SITE_STATS.get(tid, (0, 4096, 0))[1]
+                try:
+                    threading.Thread(target=self._probe_total,
+                                     args=(probe_biz, True, upper),
+                                     daemon=True).start()
+                except Exception:
+                    pass
         return {
             "list": videos, "page": page, "pagecount": max(pagecount, 1),
             "limit": len(videos) or 21, "total": max(total, len(videos)),
