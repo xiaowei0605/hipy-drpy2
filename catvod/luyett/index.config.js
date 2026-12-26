@@ -105,6 +105,9 @@ var index_config_default = {
   dongpian: {
     urls: ["https://dongpian10.com", "https://dongpiandi.ai"]
   },
+  hdmoli: {
+    urls: ["https://www.hdmoli.com", "https://www.hdmoli.pro"]
+  },
   lxyy: {
     urls: ["https://tv.lxyy.club"]
   },
@@ -131,6 +134,12 @@ var index_config_default = {
   },
   guazi: {
     urls: ["https://api.bp7kprw.com/Pc", "https://sdapi.cfxyr5z.com/Pc", "http://sdapi.cfxyr5z.com/Pc", "https://api.yamkxn4.com/Pc"]
+  },
+  bahao: {
+    urls: ["https://www.bahaotv.com"]
+  },
+  dbku: {
+    urls: ["https://www.dbku.tv"]
   },
   keke: {
     urls: ["https://www.kkys20.com", "https://vres.jzxjlj.com"]
@@ -218,6 +227,9 @@ var index_config_default = {
   kissjav: {
     urls: ["https://kissjav.li"]
   },
+  rouvideo: {
+    urls: ["https://rou.video"]
+  },
   hsck: {
     urls: ["https://www.hsck01.net", "https://hsck01.net", "https://x99dh.cc", "https://x99dh.one", "https://x99dh.net", "https://x99dh.lat"]
   },
@@ -269,6 +281,7 @@ var index_config_default = {
       {"key": "nodejs_guangyaqsxy", "name": "☁️ 光鸭臻影社", "enable": true},
       {"key": "nodejs_gyweb", "name": "☁️ 观影视界", "enable": true},
       {"key": "nodejs_lxyy", "name": "☁️ 洛雪聚合", "enable": true},
+      {"key": "nodejs_hdmoli", "name": "☁️HDmoli", "enable": true},
       {"key": "nodejs_sm3", "name": "☁️ 久久短剧", "enable": true},
       {"key": "nodejs_dongpian", "name": "🎬 懂片帝", "enable": true},
       {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
@@ -280,6 +293,8 @@ var index_config_default = {
       {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
       {"key": "nodejs_guazi", "name": "🎬 瓜子影视", "enable": true},
       {"key": "nodejs_keke", "name": "🎬可可影视", "enable": true},
+      {"key": "nodejs_dbku", "name": "🎬独播库", "enable": true},
+      {"key": "nodejs_bahao", "name": "🎬八号影视", "enable": true},
       {"key": "nodejs_aggduanju", "name": "🎬聚合短剧", "enable": true},
       {"key": "nodejs_quanwang", "name": "🎬聚合采集", "enable": true},
       {"key": "nodejs_bili_all", "name": "🎬 哔哩哔哩", "enable": true},
@@ -306,6 +321,7 @@ var index_config_default = {
       {"key": "nodejs_pinksnake", "name": "🔞粉蛇短视频", "enable": true},
       {"key": "nodejs_madou", "name": "🔞麻豆社", "enable": true},
       {"key": "nodejs_hsck", "name": "🔞黄色仓库", "enable": true},
+      {"key": "nodejs_rouvideo", "name": "🔞肉视频", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
